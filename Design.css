@@ -6,11 +6,11 @@ body {
 
 body {
   background: linear-gradient(
-    #231946 1%,
-    #363685 28%,
-    #2a5674 54%,
-    #3f6177 78%,
-    #578696 100%
+    #0f133e 1%,
+    #1b2169 28%,
+    #0b326f 54%,
+    #104c74 78%,
+    #597d89 100%
   );
   background-attachment: fixed;
 }
@@ -49,17 +49,69 @@ body {
   animation: fall linear infinite;
 }
 
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
+.heart {
+  height: 70px;
+  width: 70px;
+  background: #f20044;
+  transform: rotate(-45deg);
+  box-shadow: -10px -10px 90px #f20044;
+  animation: anim 0.6s linear infinite;
+}
+
+@keyframes anim {
+  0% {
+    transform: rotate(-45deg) scale(0.8);
+    filter: blur(0px);
+  }
+  80% {
+    transform: rotate(-45deg) scale(0.5);
+    filter: blur(1px);
+  }
+  100% {
+    transform: rotate(-45deg) scale(0.8);
+    filter: blur(2px);
   }
 }
 
-@keyframes twinkle {
-  from {
-    opacity: 0.2;
-  }
+.heart:before {
+  content: "";
+  position: absolute;
+  height: 70px;
+  width: 70px;
+  background: #f20044;
+  top: -50%;
+  border-radius: 50px;
+}
+.heart:after {
+  content: "";
+  position: absolute;
+  height: 70px;
+  width: 70px;
+  background: #f20044;
+  right: -50%;
+  border-radius: 50px;
+}
+
+#content {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s,
+    visibility 0.6s;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+#content.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes fall {
   to {
-    opacity: 1;
+    transform: translateY(110vh) rotate(360deg);
   }
 }
