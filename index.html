@@ -8,42 +8,60 @@
   </head>
   <body>
     <div id="loader">
-      <div class="snowflake"></div>
-      <h2>Loading...</h2>
-      <audio id="bg" src="Aud.mp3" preload="auto" loop></audio>
-      <script>
-        const loader = document.getElementById("loader");
-        for (let i = 0; i < 40; i++) {
-          const flake = document.createElement("div");
-          flake.className = "snowflake";
-          flake.textContent = "❄";
-          flake.style.left = Math.random() * 100 + "vw";
-          flake.style.fontSize = 10 + Math.random() * 20 + "px";
-          flake.style.animationDuration = 4 + Math.random() * 6 + "s";
-          flake.style.animationDelay = -Math.random() * 10 + "s";
-          loader.appendChild(flake);
-
-          const music = document.getElementById("bg");
-          document.addEventListener(
-            "click",
-            () => {
-              music.volume = 0.1;
-              music.play();
-            },
-            { once: true },
-          );
-        }
-
-        for (let i = 0; i < 50; i++) {
-          const star = document.createElement("div");
-          star.className = "star";
-          star.textContent = ".";
-          star.style.left = Math.random() * 100 + "vw";
-          star.style.top = Math.random() * 60 + "vh";
-          star.style.fontSize = 15 + Math.random() * 10 + "px";
-          document.body.appendChild(star);
-        }
-      </script>
+      <div class="heart"></div>
     </div>
+
+    <main id="content">
+      <h1>Merry Christmas!</h1>
+    </main>
+
+    <audio id="bg" src="Aud.mp3" preload="auto" loop></audio>
+
+    <script>
+      const loader = document.getElementById("loader");
+      const content = document.getElementById("content");
+      const music = document.getElementById("bg");
+
+      for (let i = 0; i < 40; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = 10 + Math.random() * 20 + "px";
+        flake.style.animationDuration = 4 + Math.random() * 6 + "s";
+        flake.style.animationDelay = -Math.random() * 10 + "s";
+        loader.appendChild(flake);
+      }
+
+      for (let i = 0; i < 70; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.textContent = ".";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 60 + "vh";
+        star.style.fontSize = 10 * 2 + "px";
+        loader.appendChild(star);
+      }
+
+      document.addEventListener(
+        "click",
+        () => {
+          music.volume = 0.1;
+          music.play();
+        },
+        { once: true },
+      );
+
+      const minTime = new Promise((res) => setTimeout(res, 3000));
+      const pageLoaded = new Promise((res) =>
+        window.addEventListener("load", res),
+      );
+
+      Promise.all([minTime, pageLoaded]).then(() => {
+        loader.classList.add("hide");
+        content.classList.add("show");
+        setTimeout(() => loader.remove(), 700);
+      });
+    </script>
   </body>
 </html>
