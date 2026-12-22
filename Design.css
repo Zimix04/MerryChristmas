@@ -18,8 +18,7 @@ body {
 .star {
   position: fixed;
   color: #ffe9a8;
-  pointer-events: none;
-  animation: twinkle ease-in-out infinite alternate;
+  z-index: -1;
 }
 
 #loader {
@@ -31,8 +30,18 @@ body {
   align-items: center;
   justify-content: center;
   transition:
-    opacity 0.6s,
-    visibility 0.6s;
+    opacity 5s linear,
+    visibility 5s linear;
+}
+
+.loading-text {
+  margin: 20px 0 0 0;
+  color: #ffe9a8;
+  font-family: sans-serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  position: relative;
+  z-index: 2;
 }
 
 #loader.hide {
@@ -50,12 +59,19 @@ body {
 }
 
 .heart {
+  position: relative;
+  cursor: pointer;
   height: 70px;
   width: 70px;
   background: #f20044;
   transform: rotate(-45deg);
   box-shadow: -10px -10px 90px #f20044;
   animation: anim 0.6s linear infinite;
+  z-index: 10;
+}
+
+.heart:hover {
+  animation-play-state: paused;
 }
 
 @keyframes anim {
@@ -96,12 +112,17 @@ body {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.6s,
-    visibility 0.6s;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+    opacity 8s linear,
+    visibility 8s linear;
+  height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  grid-template-rows: repeat(2, auto);
+  gap: 10vmin 24vmin;
   justify-content: center;
+  align-content: center;
+  overflow: hidden;
   color: white;
 }
 
@@ -110,8 +131,122 @@ body {
   visibility: visible;
 }
 
+.stack {
+  width: min(32vmin, 38vw);
+  transition: rotate 0.25s ease;
+  isolation: isolate;
+  opacity: 0;
+  translate: 0 30px;
+}
+
+.stack:hover {
+  rotate: 5deg;
+}
+
+.stack:hover .card:before {
+  transform: translatey(-2%) rotate(-4deg);
+}
+
+.stack:hover .card:after {
+  transform: translatey(2%) rotate(4deg);
+}
+
+.card {
+  aspect-ratio: 3 / 2;
+  border: 4px solid;
+  background-color: #b0b0b0f9;
+  position: relative;
+  transition: 0.15s ease;
+  cursor: pointer;
+  padding: 5% 5% 15% 5%;
+  color: #000;
+}
+
+.card:before,
+.card:after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border: 4px solid;
+  background-color: #b0b0b0f9;
+  transform-origin: center center;
+  z-index: -1;
+  transition: 0.15s ease;
+  top: 0;
+  left: 0;
+}
+
+.card:before {
+  transform: translatey(-2%) rotate(-6deg);
+}
+
+.card:after {
+  transform: translatey(2%) rotate(6deg);
+}
+
+#content.show .stack {
+  animation: appear 0.5s ease forwards;
+  animation-delay: var(--d) !important;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.image {
+  width: 100%;
+  border: 4px solid;
+  background-color: #eee;
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 @keyframes fall {
   to {
     transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.stack {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+#content.show .stack {
+  animation: appear 1.5s ease forwards;
+}
+
+#content.show .stack:nth-child(1) {
+  animation-delay: 2s;
+}
+
+#content.show .stack:nth-child(2) {
+  animation-delay: 4s;
+}
+
+#content.show .stack:nth-child(3) {
+  animation-delay: 6s;
+}
+
+#content.show .stack:nth-child(4) {
+  animation-delay: 8s;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
