@@ -41,6 +41,7 @@
 
     <audio id="bg" src="Aud.mp3" preload="auto" loop></audio>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
       const loader = document.getElementById("loader");
       const content = document.getElementById("content");
@@ -167,10 +168,59 @@
       }
 
       const letter = document.querySelector(".letter");
-      letter.innerHTML = localStorage.getItem("letter") || letter.innerHTML;
-      letter.addEventListener("input", () =>
-        localStorage.setItem("letter", letter.innerHTML),
-      );
+      const shared = new URLSearchParams(location.hash.slice(1)).get("m");
+
+      if (shared !== null) {
+        letter.contentEditable = "false";
+        letter.innerText = shared;
+      } else {
+        letter.innerHTML = localStorage.getItem("letter") || letter.innerHTML;
+        letter.addEventListener("input", () =>
+          localStorage.setItem("letter", letter.innerHTML),
+        );
+
+        const done = makeButton("Generate Qr", showQR);
+        done.style.cssText +=
+          ";position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);z-index:4;font-size:16px";
+        content.append(done);
+      }
+
+      function showQR() {
+        if (!location.protocol.startsWith("http")) {
+          alert("Cant process...");
+          return;
+        }
+
+        const url =
+          location.href.split("#")[0] +
+          "#m=" +
+          encodeURIComponent(letter.innerText.trim());
+
+        if (url.length > 1200) {
+          alert("Shorten your message. Thank you for understanding.");
+          return;
+        }
+
+        const overlay = document.createElement("div");
+        overlay.style.cssText =
+          "position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,0.85)";
+
+        const box = document.createElement("div");
+        box.style.cssText = "padding:20px;background:#fff";
+
+        overlay.append(
+          box,
+          makeButton("Close", () => overlay.remove()),
+        );
+        document.body.append(overlay);
+
+        new QRCode(box, {
+          text: url,
+          width: 300,
+          height: 300,
+          correctLevel: QRCode.CorrectLevel.L,
+        });
+      }
 
       document.querySelectorAll(".stack .image").forEach((box) => {
         const img = document.createElement("img");
@@ -202,7 +252,7 @@
           makeButton("📷 Take", () => openCamera(show)),
         );
 
-        box.append(img, input, bar);
+        if (shared === null) box.append(img, input, bar);
       });
 
       function makeButton(label, action) {
