@@ -98,6 +98,7 @@ body {
   top: -50%;
   border-radius: 50px;
 }
+
 .heart:after {
   content: "";
   position: absolute;
@@ -108,20 +109,34 @@ body {
   border-radius: 50px;
 }
 
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
 #content {
+  --letter-w: min(64vw, 900px);
+  --letter-h: min(68vh, 620px);
+  --stack-w: min(30vmin, 24vw);
+  --out: 0.75;
+  --up: 0.45;
+  --side: max(
+    1vw,
+    calc(50% - var(--letter-w) / 2 - var(--stack-w) * var(--out))
+  );
+  --edge: max(
+    2vh,
+    calc(50% - var(--letter-h) / 2 - var(--stack-w) * var(--up))
+  );
+  position: relative;
+  isolation: isolate;
   opacity: 0;
   visibility: hidden;
   transition:
     opacity 8s linear,
     visibility 8s linear;
   height: 100vh;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  grid-template-rows: repeat(2, auto);
-  gap: 10vmin 24vmin;
-  justify-content: center;
-  align-content: center;
   overflow: hidden;
   color: white;
 }
@@ -131,16 +146,54 @@ body {
   visibility: visible;
 }
 
+#content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("christmas.png") center / 100% 100% no-repeat;
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
 .stack {
-  width: min(32vmin, 38vw);
+  position: absolute;
+  width: var(--stack-w);
   transition: rotate 0.25s ease;
   isolation: isolate;
+  z-index: 3;
   opacity: 0;
   translate: 0 30px;
 }
 
-.stack:hover {
-  rotate: 5deg;
+.s1 {
+  left: var(--side);
+  top: var(--edge);
+  rotate: -8deg;
+}
+.s2 {
+  right: var(--side);
+  top: var(--edge);
+  rotate: 10deg;
+}
+.s3 {
+  left: var(--side);
+  bottom: var(--edge);
+  rotate: 7deg;
+}
+.s4 {
+  right: var(--side);
+  bottom: var(--edge);
+  rotate: -6deg;
 }
 
 .stack:hover .card:before {
@@ -154,7 +207,7 @@ body {
 .card {
   aspect-ratio: 3 / 2;
   border: 4px solid;
-  background-color: #b0b0b0f9;
+  background-color: #faeaeaf9;
   position: relative;
   transition: 0.15s ease;
   cursor: pointer;
@@ -186,18 +239,6 @@ body {
   transform: translatey(2%) rotate(6deg);
 }
 
-#content.show .stack {
-  animation: appear 0.5s ease forwards;
-  animation-delay: var(--d) !important;
-}
-
-@keyframes appear {
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
 .image {
   width: 100%;
   border: 4px solid;
@@ -213,40 +254,43 @@ body {
   object-fit: cover;
 }
 
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
-}
-
-.stack {
+.letter {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--letter-w);
+  height: var(--letter-h);
+  box-sizing: border-box;
+  padding: 5vh calc(var(--stack-w) / 2 + 30px);
+  background: #fffaf0;
+  color: #3b2a20;
+  border: 5px solid #000000;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  font-family: "Caveat", cursive;
+  font-size: clamp(16px, 2.6vmin, 30px);
+  line-height: 1.5;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  outline: none;
+  z-index: 2;
   opacity: 0;
-  transform: translateY(30px);
+  translate: 0 30px;
 }
 
 #content.show .stack {
-  animation: appear 1.5s ease forwards;
+  animation: appear 0.5s ease forwards;
+  animation-delay: var(--d);
 }
 
-#content.show .stack:nth-child(1) {
-  animation-delay: 2s;
-}
-
-#content.show .stack:nth-child(2) {
-  animation-delay: 4s;
-}
-
-#content.show .stack:nth-child(3) {
-  animation-delay: 6s;
-}
-
-#content.show .stack:nth-child(4) {
-  animation-delay: 8s;
+#content.show .letter {
+  animation: appear 0.8s ease forwards;
+  animation-delay: 3.5s;
 }
 
 @keyframes appear {
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
